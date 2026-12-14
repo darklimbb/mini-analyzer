@@ -1,4 +1,6 @@
-"""Точка входа: загрузка -> анализ -> отчёт и график."""
+"""Точка входа: загрузка -> анализ -> отчёт и графики."""
+import sys
+
 from src.analyze import basic_stats
 from src.load import clean, load_csv
 from src.report import make_plot, text_report
@@ -9,9 +11,20 @@ def run(path="data/sample.csv", column="temperature"):
     data = clean(load_csv(path))
     stats = basic_stats(data, column)
     print(text_report(stats, column))
-    plot_path = make_plot(data, column)
-    print(f"График сохранён: {plot_path}")
+    print(f"График сохранён: {make_plot(data, column)}")
+
+
+def main(argv):
+    """Разбирает аргументы командной строки и показывает понятные ошибки."""
+    path = argv[1] if len(argv) > 1 else "data/sample.csv"
+    column = argv[2] if len(argv) > 2 else "temperature"
+    try:
+        run(path, column)
+    except (FileNotFoundError, ValueError, KeyError) as error:
+        print(f"Ошибка: {error}")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    run()
+    sys.exit(main(sys.argv))
