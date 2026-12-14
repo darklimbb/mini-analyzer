@@ -3,7 +3,8 @@ import sys
 
 from src.analyze import basic_stats
 from src.load import clean, load_csv
-from src.report import make_plot, text_report
+from src.report import (
+    make_line_plot, make_plot, make_scatter_plot, text_report)
 
 
 def run(path="data/sample.csv", column="temperature"):
@@ -11,7 +12,9 @@ def run(path="data/sample.csv", column="temperature"):
     data = clean(load_csv(path))
     stats = basic_stats(data, column)
     print(text_report(stats, column))
-    print(f"График сохранён: {make_plot(data, column)}")
+    print(f"График распределения: {make_plot(data, column)}")
+    print(f"График по времени: {make_line_plot(data, 'date', column)}")
+    print(f"Диаграмма рассеяния: {make_scatter_plot(data, column, 'humidity')}")
 
 
 def main(argv):
